@@ -3,6 +3,7 @@
 enum ElementType: string
 {
     case TEXT = "text";
+    case RAW = "raw";
     case EMAIL = "email";
     case PASSWORD = "password";
     case CHECKBOX = "checkbox";

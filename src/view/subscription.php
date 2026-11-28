@@ -60,9 +60,15 @@ $form->addElement(new FormElement(
 ));
 
 $form->addElement(new FormElement(
+    name: "captcha_image",
+    type: ElementType::RAW,
+    value: '<img src="/captcha">'
+));
+
+$form->addElement(new FormElement(
     name: "captcha",
     type: ElementType::TEXT,
-    label: 'Captcha <br><img src="/captcha">',
+    label: "Code de sécurité",
     attributes: ["placeholder" => "code", "maxlength" => "5", "required" => true, "autocomplete" => "off"]
 ));
 
