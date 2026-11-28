@@ -94,8 +94,8 @@ class UserController {
         }
 
         $this->user_model->add_user($login, $password, $name, $firstname);
-        $this->submitLogin();
-        exit;
+        $user = $this->auto_login($login, $password);
+        include __DIR__ . "/../view/profile.php";
     }
 
     public function createCaptcha() {
@@ -172,6 +172,18 @@ class UserController {
             $errors[] = "nom ou prénom vide";
         }
         return $errors;
+    }
+
+    private function auto_login(string $login, string$pwd) {
+        $user = $this->get_user_from_login_password($login, $pwd);
+
+        if ($user != null) {
+            if (session_status() === PHP_SESSION_NONE) { session_start(); }
+            session_regenerate_id(true);
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['user_pwd'] = $user['password'];
+        }
+        return $user;
     }
 
     private function get_user_from_login_password(string $login, string $password) {
