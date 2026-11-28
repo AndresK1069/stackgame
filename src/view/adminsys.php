@@ -6,13 +6,7 @@ require_once __DIR__ . '/../utils/ui_bricks/footer.php';
 $header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css');
 $header->render();
 
-$navbar = new Navbar("navbar");
-$navbar->addItem(new NavItem("/logout", "Se déconnecter"));
 ?>
-
-    <header>
-        <?php $navbar->render(); ?>
-    </header>
 
     <main style="max-width: 800px; margin: 40px auto; padding: 0 20px;">
         <h2>Live Updates</h2>
