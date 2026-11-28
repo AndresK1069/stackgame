@@ -569,16 +569,12 @@ body > div {
     }
 }
 
-/* ==========================================================
-   Escape Game IUT + Énigmes
-   ========================================================== */
 
 :root {
     --danger:       #FF8A80;
     --success-bg:   rgba(0, 107, 69, 0.25);
 }
 
-/* ----- Page escape-iut ----- */
 main.escape-game {
     width: min(100% - (var(--gutter) * 2), var(--wide));
 }
@@ -601,7 +597,6 @@ main.escape-game {
     box-shadow: 0 0 0 1px var(--border);
 }
 
-/* Popup d'énigme */
 .escape-dialog {
     width: min(94vw, 720px);
     max-width: none;
@@ -666,7 +661,6 @@ main.escape-game {
     display: none;
 }
 
-/* ----- Page enigme (affichée dans l'iframe) ----- */
 main.enigme {
     width: 100%;
     margin: 0;
@@ -706,11 +700,6 @@ main.enigme form button {
     font-weight: 700;
 }
 
-/* ==========================================================
-   Logo / identité visuelle
-   ========================================================== */
-
-/* Barre du haut : logo + nom à gauche, menu à droite */
 header a.brand {
     display: inline-flex;
     align-items: center;
@@ -728,7 +717,6 @@ header a.brand {
     box-shadow: 0 0 0 1px var(--border);
 }
 
-/* Pages sans barre (connexion, inscription) : grand logo centré au-dessus du titre */
 .brand-hero {
     margin-top: 40px;
 }
@@ -749,7 +737,6 @@ header a.brand {
     margin: 20px 0 0;
 }
 
-/* Accueil */
 .hero {
     text-align: center;
     margin-bottom: 36px;
@@ -793,7 +780,6 @@ header a.brand {
     background: var(--surface-2);
 }
 
-/* Pied de page */
 .footer-brand {
     display: inline-flex;
     align-items: center;

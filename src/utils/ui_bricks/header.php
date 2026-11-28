@@ -57,7 +57,6 @@ class header
         }
     }
 
-    /** Logo + nom du site, cliquable, à placer à gauche dans la barre <header>. */
     public static function renderBrand(): void
     {
         write_line(sprintf(

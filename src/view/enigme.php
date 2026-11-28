@@ -5,12 +5,7 @@ require_once __DIR__ . '/../utils/ui_bricks/header.php';
 $cssUrl = BASE_URL . '/assets/style.css?v=' . filemtime(__DIR__ . '/../public/assets/style.css');
 $jsUrl  = BASE_URL . '/assets/js/enigme.js?v=' . filemtime(__DIR__ . '/../public/assets/js/enigme.js');
 
-$header = new Header(
-    title: SITE_NAME,
-    lang: Language::FRENCH->value,
-    stylesheet: $cssUrl,
-    showTitle: false
-);
+$header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: $cssUrl, showTitle: false);
 $header->addElement('<script src="' . $jsUrl . '" defer></script>');
 $header->render();
 ?>

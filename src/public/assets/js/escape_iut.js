@@ -15,8 +15,6 @@
   }
   majProgression();
 
-  // Les coordonnées des zones sont données pour l'image à sa taille réelle :
-  // on les recalcule si l'image est affichée plus petite (écran étroit).
   const coordsInitiales = areas.map((area) => area.coords.split(",").map(Number));
 
   function ajusterZones() {
@@ -31,7 +29,6 @@
   window.addEventListener("resize", ajusterZones);
   ajusterZones();
 
-  // Popup d'énigme
   function ouvrirEnigme(url) {
     frame.src = url;
     if (!dialog.open) dialog.showModal();
@@ -41,14 +38,12 @@
     if (dialog.open) dialog.close();
   }
 
-  // On vide l'iframe à la fermeture : le chrono de l'énigme s'arrête.
   dialog.addEventListener("close", () => {
     frame.src = "about:blank";
   });
 
   closeBtn.addEventListener("click", fermerEnigme);
 
-  // Clic sur le fond sombre = fermer
   dialog.addEventListener("click", (e) => {
     if (e.target === dialog) fermerEnigme();
   });
@@ -68,7 +63,6 @@
     zonesValidees.add(event.data.zone);
     majProgression();
 
-    // Laisse le temps de lire "Bonne réponse !" puis referme la popup
     setTimeout(fermerEnigme, 1500);
 
     if (zonesRequises.every((z) => zonesValidees.has(z))) {
