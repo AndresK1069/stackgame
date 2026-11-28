@@ -8,12 +8,12 @@ $header->render();
 
 ?>
 
-    <main style="max-width: 800px; margin: 40px auto; padding: 0 20px;">
-        <h2>Live Updates</h2>
-        <div id="content" style="background: #1e1e1e; color: #00ff00; padding: 15px; border-radius: 5px; font-family: monospace; min-height: 100px;">
-            Loading...
-        </div>
-    </main>
+<main style="max-width: 800px; margin: 40px auto; padding: 0 20px;">
+    <h2>Live Updates</h2>
+    <div id="content" style="background: #1e1e1e; color: #00ff00; padding: 15px; border-radius: 5px; font-family: monospace; min-height: 100px;">
+        Loading...
+    </div>
+</main>
 
 <?php
 $footer = new Footer(copyrightText: "StackGame", year: 2026, className: "site-footer");
