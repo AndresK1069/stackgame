@@ -5,7 +5,7 @@ require_once __DIR__ . '/../utils/ui_bricks/footer.php';
 require_once __DIR__ . '/../utils/ui_bricks/NavItem.php';
 
 $cssUrl = BASE_URL . '/assets/style.css?v=' . filemtime(__DIR__ . '/../public/assets/style.css');
-$jsUrl  = BASE_URL . '/assets/js/escape_iut.js?v=' . filemtime(__DIR__ . '/../public/assets/js/escape_iut.js');
+$jsUrl  = AssetController::scriptUrl('escape_iut');
 
 $header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: $cssUrl, showTitle: false);
 $header->addElement('<script src="' . $jsUrl . '" defer></script>');

@@ -8,6 +8,7 @@ return [
         '/profile' => ['UserController', 'showProfile'],
         '/escape-iut' => ['UserController', 'showEscapeGame'],
         '/enigme' => ['UserController', 'showEnigme'],
+        '/js/{file}' => ['AssetController', 'serveScript'],
     ],
     'POST' => [
         '/login' => ['UserController', 'submitLogin'],
