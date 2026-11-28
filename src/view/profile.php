@@ -6,16 +6,13 @@ require_once __DIR__ . '/../utils/ui_bricks/NavItem.php';
 
 $header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css');
 $header->render();
-
-$navbar = new Navbar("navbar");
-if (isset($_SESSION['user_id'])) {
-    $navbar->addItem(new NavItem("/logout", "Se déconnecter"));
-    $navbar->addItem(new NavItem("/", "Retour à l'accueil"));
-}
 ?>
 
 <header>
-    <?php $navbar->render(); ?>
+    <?php if (isset($_SESSION['user_id'])): ?>
+        <a href="/logout">Se déconnecter</a>
+        <a href="/">Retour à l'accueil</a>
+    <?php endif; ?>
 </header>
 
 <main>

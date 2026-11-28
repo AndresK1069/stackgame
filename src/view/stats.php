@@ -6,42 +6,39 @@ require_once __DIR__ . '/../utils/ui_bricks/NavItem.php';
 
 $header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css');
 $header->render();
-
-$navbar = new Navbar("navbar");
-$navbar->addItem(new NavItem("/logout", "Se déconnecter"));
 ?>
 
-    <header>
-        <?php $navbar->render(); ?>
-    </header>
+<header>
+    <a href="/logout">Se déconnecter</a>
+</header>
 
-    <main>
-        <h1>Statistiques d'utilisation</h1>
+<main>
+    <h1>Statistiques d'utilisation</h1>
 
-        <table>
-            <thead>
-            <tr>
-                <th>utilisateur</th>
-                <th>nombre de jeux joués</th>
-                <th>nombre de jeux résolus</th>
-            </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
+    <table>
+        <thead>
+        <tr>
+            <th>utilisateur</th>
+            <th>nombre de jeux joués</th>
+            <th>nombre de jeux résolus</th>
+        </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
 
-        <table>
-            <thead>
-            <tr>
-                <th>jeu</th>
-                <th>nombre de fois joué</th>
-                <th>nombre de fois résolu</th>
-            </tr>
-            </thead>
-            <tbody>
-            </tbody>
-        </table>
-    </main>
+    <table>
+        <thead>
+        <tr>
+            <th>jeu</th>
+            <th>nombre de fois joué</th>
+            <th>nombre de fois résolu</th>
+        </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</main>
 
 <?php
 $footer = new Footer(copyrightText: "StackGame", year: 2026, className: "site-footer");
