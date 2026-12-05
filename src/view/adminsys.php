@@ -3,17 +3,12 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../utils/ui_bricks/header.php';
 require_once __DIR__ . '/../utils/ui_bricks/footer.php';
 require_once __DIR__ . '/../utils/ui_bricks/NavItem.php';
-$header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css', showTitle: false);
-$header->render();
-
 $navbar = new Navbar("navbar");
 $navbar->addItem(new NavItem("/logout", "Se déconnecter"));
-?>
 
-    <header>
-        <?php Header::renderBrand(); ?>
-        <?php $navbar->render(); ?>
-    </header>
+$header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css', navbar: $navbar);
+$header->render();
+?>
 
     <main style="max-width: 800px; margin: 40px auto; padding: 0 20px;">
         <h2>Live Updates</h2>

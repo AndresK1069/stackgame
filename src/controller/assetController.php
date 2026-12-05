@@ -13,14 +13,6 @@ class AssetController
     {
     }
 
-    /** URL d'un script (nom sans extension), avec un numéro de version pour éviter le cache périmé. */
-    public static function scriptUrl(string $name): string
-    {
-        $path = self::SCRIPTS_DIR . '/' . $name . '.js';
-        $version = is_file($path) ? filemtime($path) : 0;
-        return BASE_URL . '/js/' . $name . '?v=' . $version;
-    }
-
     public function serveScript(string $file): void   // $file = nom sans extension
     {
         // Seuls les scripts de jeu, et uniquement pour un utilisateur connecté

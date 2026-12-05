@@ -4,25 +4,19 @@ require_once __DIR__ . '/../utils/ui_bricks/header.php';
 require_once __DIR__ . '/../utils/ui_bricks/footer.php';
 require_once __DIR__ . '/../utils/ui_bricks/NavItem.php';
 
-$header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css', showTitle: false);
-$header->render();
-
 $navbar = new Navbar("navbar");
 
 if (isset($_SESSION['user_id'])) {
     $navbar->addItem(new NavItem("/logout", "Se déconnecter"));
     $navbar->addItem(new NavItem("/profile", "Votre profile"));
-    $navbar->addItem(new NavItem("/escape-iut", "Escape Game IUT"));
 } else {
     $navbar->addItem(new NavItem("/login", "Se connecter"));
     $navbar->addItem(new NavItem("/subscribe", "Inscription"));
 }
-?>
 
-    <header>
-        <?php Header::renderBrand(); ?>
-        <?php $navbar->render(); ?>
-    </header>
+$header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css', navbar: $navbar);
+$header->render();
+?>
 
 <main>
     <section class="hero">

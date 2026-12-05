@@ -4,22 +4,14 @@ require_once __DIR__ . '/../utils/ui_bricks/header.php';
 require_once __DIR__ . '/../utils/ui_bricks/footer.php';
 require_once __DIR__ . '/../utils/ui_bricks/NavItem.php';
 
-$cssUrl = BASE_URL . '/assets/style.css?v=' . filemtime(__DIR__ . '/../public/assets/style.css');
-$jsUrl  = AssetController::scriptUrl('escape_iut');
-
-$header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: $cssUrl, showTitle: false);
-$header->addElement('<script src="' . $jsUrl . '" defer></script>');
-$header->render();
-
 $navbar = new Navbar("navbar");
 $navbar->addItem(new NavItem("/", "Accueil"));
 $navbar->addItem(new NavItem("/logout", "Se déconnecter"));
-?>
 
-<header>
-    <?php Header::renderBrand(); ?>
-    <?php $navbar->render(); ?>
-</header>
+$header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css', navbar: $navbar);
+$header->addElement('<script src="' . BASE_URL . '/js/escape_iut" defer></script>');
+$header->render();
+?>
 
 <main class="escape-game">
     <h2>Sortir de l'IUT</h2>

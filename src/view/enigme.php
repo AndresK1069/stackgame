@@ -2,11 +2,8 @@
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../utils/ui_bricks/header.php';
 
-$cssUrl = BASE_URL . '/assets/style.css?v=' . filemtime(__DIR__ . '/../public/assets/style.css');
-$jsUrl  = AssetController::scriptUrl('enigme');
-
-$header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: $cssUrl, showTitle: false);
-$header->addElement('<script src="' . $jsUrl . '" defer></script>');
+$header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css', showTitle: false);
+$header->addElement('<script src="' . BASE_URL . '/js/enigme" defer></script>');
 $header->render();
 ?>
 
