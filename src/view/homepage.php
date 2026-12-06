@@ -19,7 +19,6 @@ $header->render();
 </header>
 <main>
     <section class="hero">
-        <img class="hero-logo" src="<?= LOGO_URL ?>" width="160" height="160" alt="Logo <?= htmlspecialchars(SITE_NAME) ?>">
         <h1><?= htmlspecialchars(SITE_NAME) ?></h1>
         <p class="description">Jeux, défis et énigmes : relève-les tous.</p>
     </section>
