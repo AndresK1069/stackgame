@@ -13,7 +13,7 @@ $header->render();
     <p id="question"></p>
 
     <form id="form-enigme">
-        <input type="text" id="reponse" placeholder="Ex: 4 et -3" autocomplete="off" required>
+        <input type="text" id="reponse" autocomplete="off" required>
         <button type="submit" id="btn-valider">Valider</button>
         <button type="button" id="btn-retry">Recommencer</button>
     </form>

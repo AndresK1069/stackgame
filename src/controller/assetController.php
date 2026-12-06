@@ -1,10 +1,4 @@
 <?php
-/**
- * Sert les scripts JS stockés dans utils/js_bricks/scripts_escape_game/.
- * Ce dossier est hors de public/ : le navigateur ne peut pas y accéder directement,
- * ils sont donc distribués par cette route : GET /js/{nom}  (ex : /js/enigme -> enigme.js)
- * L'URL n'a volontairement pas d'extension, pour passer par le routeur quel que soit le serveur.
- */
 class AssetController
 {
     private const SCRIPTS_DIR = __DIR__ . '/../utils/js_bricks/scripts_escape_game';
@@ -13,15 +7,13 @@ class AssetController
     {
     }
 
-    public function serveScript(string $file): void   // $file = nom sans extension
+    public function serveScript(string $file): void
     {
-        // Seuls les scripts de jeu, et uniquement pour un utilisateur connecté
         if (!isset($_SESSION['user_id'])) {
             http_response_code(403);
             exit;
         }
 
-        // Nom simple uniquement (lettres, chiffres, _) : pas de "../"
         if (!preg_match('/^[A-Za-z0-9_]+$/', $file)) {
             http_response_code(404);
             exit;
