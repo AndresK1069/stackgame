@@ -1,7 +1,6 @@
 <?php
 
 include_once __DIR__ . "/../core_bricks/utils.php";
-include_once __DIR__ . "/NavItem.php";
 
 use function Utils\write_line;
 class header
@@ -11,16 +10,14 @@ class header
     public string $stylesheet;
     public array $extraElements;
     public bool $showTitle;
-    public ?Navbar $navbar;
 
-    public function __construct(string $title, string $lang = "fr", string $stylesheet = "", bool $showTitle = true, ?Navbar $navbar = null)
+    public function __construct(string $title, string $lang = "fr", string $stylesheet = "", bool $showTitle = true)
     {
         $this->title = $title;
         $this->lang = $lang;
         $this->stylesheet = $stylesheet;
         $this->extraElements = [];
         $this->showTitle = $showTitle;
-        $this->navbar = $navbar;
     }
 
     public function addElement(string $element): void
@@ -48,17 +45,7 @@ class header
 
         write_line('</head>');
         write_line('<body>');
-        if ($this->navbar !== null) {
-            
-            write_line('<header>');
-            write_line(sprintf(
-                '<a class="brand" href="/"><img class="brand-logo" src="%s" width="44" height="44" alt=""><span class="brand-name">%s</span></a>',
-                htmlspecialchars(LOGO_URL),
-                htmlspecialchars($this->title)
-            ));
-            $this->navbar->render();
-            write_line('</header>');
-        } elseif ($this->showTitle) {
+        if ($this->showTitle) {
             
             write_line('<div class="brand-hero">');
             write_line(sprintf(
