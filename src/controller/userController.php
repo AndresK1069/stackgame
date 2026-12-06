@@ -189,5 +189,26 @@ class UserController {
     private function get_user_from_login_password(string $login, string $password) {
         return $this->user_model->get_user_from_login_password($login, $password);
     }
+
+    public function showEscapeGame(): void {
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: /login');
+            exit;
+        }
+
+        include __DIR__ . "/../view/escape_iut.php";
+    }
+
+    public function showEnigme(): void {
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: /login');
+            exit;
+        }
+
+        $allowedZones = ['ba1', 'ba2', 'ba3', 'ba4', 'ba5', 'ba6', 'ba7', 'ba8'];
+        $zone = in_array($_GET['zone'] ?? '', $allowedZones, true) ? $_GET['zone'] : 'ba1';
+
+        include __DIR__ . "/../view/enigme.php";
+    }
 }
 ?>

@@ -7,6 +7,9 @@ return [
         '/subscribe' => ['UserController', 'showSubscribe'],
         '/profile' => ['UserController', 'showProfile'],
         '/captcha' => ['UserController', 'createCaptcha'],
+        '/escape-iut' => ['UserController', 'showEscapeGame'],
+        '/enigme' => ['UserController', 'showEnigme'],
+        '/js/{file}' => ['AssetController', 'serveScript'],
     ],
     'POST' => [
         '/login' => ['UserController', 'submitLogin'],

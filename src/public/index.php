@@ -20,6 +20,7 @@ require_once __DIR__ . '/../utils/ui_bricks/footer.php';
 
 require_once __DIR__ . '/../controller/pdo.php';
 require_once __DIR__ . '/../controller/userController.php';
+require_once __DIR__ . '/../controller/assetController.php';
 
 require_once __DIR__ . '/../model/UserModel.php';
 
