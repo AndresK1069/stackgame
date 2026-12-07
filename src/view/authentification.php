@@ -8,7 +8,9 @@ require_once __DIR__.'/../utils/core_bricks/form/FormElement.php';
 $header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css');
 $header->render();
 ?>
+<header>
     <a href="/">Accueil</a>
+</header>
 <?php
 
 $form = new Form("/login", Method::POST, "user-registration-form");
