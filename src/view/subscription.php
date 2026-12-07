@@ -13,7 +13,7 @@ $firstname ??= '';
 $header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css');
 $header->render();
 ?>
-
+    <a href="/">Accueil</a>
 <?php foreach ($errors as $error): ?>
     <p style="color: #ff6b6b;"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endforeach; ?>
