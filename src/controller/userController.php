@@ -30,11 +30,6 @@ class UserController {
     }
 
     public function submitLogin() {
-        if (!$this->validate_captcha()) {
-            header('Location: /login');
-            exit;
-        }
-
         $login = strtolower(trim($_POST['login'] ?? ''));
         $pwd = $_POST['password'] ?? '';
 
