@@ -6,11 +6,16 @@ CREATE TABLE IF NOT EXISTS games (
 
 CREATE TABLE IF NOT EXISTS player_scores (
     score_id INT AUTO_INCREMENT PRIMARY KEY,
-    game_id INT,
-    login VARCHAR(100),
-    score VARCHAR(100) NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    FOREIGN KEY (login)
+    game_id INT NOT NULL,
+    login VARCHAR(100) NOT NULL,
+    score BIGINT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_scores_login FOREIGN KEY (login)
     REFERENCES users(login)
-    FOREIGN KEY (game_id)
-    REFERENCES games(game_id));
+    ON UPDATE CASCADE
+    ON DELETE CASCADE,
+    CONSTRAINT fk_scores_game FOREIGN KEY (game_id)
+    REFERENCES games(game_id)
+    ON UPDATE CASCADE
+    ON DELETE CASCADE
+    );
