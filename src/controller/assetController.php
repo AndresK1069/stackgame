@@ -31,11 +31,6 @@ class AssetController
         header('Cache-Control: no-cache');
         header('ETag: ' . $etag);
 
-        if (($_SERVER['HTTP_IF_NONE_MATCH'] ?? '') === $etag) {
-            http_response_code(304);
-            exit;
-        }
-
         readfile($path);
         exit;
     }
