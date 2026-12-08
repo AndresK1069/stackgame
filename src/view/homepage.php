@@ -28,11 +28,6 @@ $header->render();
     <ul>
         <li><a href="/escape-iut">Lancer le mini escape game (Plan de l'IUT)</a></li>
     </ul>
-<?php else: ?>
-    <p class="hero-cta">
-        <a class="classic-button" href="/login">Se connecter</a>
-        <a class="classic-button classic-button-secondary" href="/subscribe">Créer un compte</a>
-    </p>
 <?php endif; ?>
 </main>
 
