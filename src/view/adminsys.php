@@ -17,9 +17,11 @@ $header->render();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['flush_user_table'])) {
     flush_user_table();
+    header('Location: ' . $_SERVER['REQUEST_URI']);
+    exit;
 }
 
-$form = new Form("flush", Method::POST, "adminsys-bd-control-form");
+$form = new Form("", Method::POST, "adminsys-bd-control-form");
 $form->addElement(new FormElement(
         name: "flush_user_table",
         type: ElementType::SUBMIT,
