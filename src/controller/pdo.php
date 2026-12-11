@@ -12,3 +12,9 @@ function create_pdo(): PDO {
     }
     return $pdo;
 }
+function flush_user_table(): void
+{
+    $pdo = create_pdo();
+    $stmt = $pdo->prepare('CALL delete_standard_users()');
+    $stmt->execute();
+}
