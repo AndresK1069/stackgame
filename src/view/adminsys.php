@@ -20,7 +20,7 @@ $header->render();
         <a href="/logout">Se déconnecter</a>
     </header>
     <form method="post" class="adminsys-bd-control-form">
-        <button type="submit" name="flush_user_table" value="1" class="btn btn-primaryc"
+        <button type="submit" name="flush_user_table" value="1" class="btn btn-primary"
                 onclick="return confirm('Êtes-vous sûr ? Cette action supprimera définitivement tous les utilisateurs standards.');">
             Supprimer tous les utilisateurs standards
         </button>
