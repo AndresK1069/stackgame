@@ -10,3 +10,12 @@ END //
 
 DELIMITER ;
 
+
+DELIMITER //
+
+CREATE PROCEDURE clear_user_data()
+BEGIN
+DELETE FROM player_scores;
+END //
+
+DELIMITER ;
