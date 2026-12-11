@@ -27,6 +27,7 @@ $header->render();
     <div class="escape-layout">
         <div class="escape-plan">
             <img src="<?= BASE_URL ?>/assets/plan_iut.png" alt="Plan de l'IUT" usemap="#plan-iut">
+            <canvas id="plan-overlay" class="plan-overlay"></canvas>
             <map name="plan-iut">
                 <area shape="rect" coords="240,78,360,230" href="<?= BASE_URL ?>/enigme?zone=ba1" alt="BA1 - GARROS" data-zone="ba1">
                 <area shape="rect" coords="234,254,356,381" href="<?= BASE_URL ?>/enigme?zone=ba2" alt="BA2 - BOUCHER" data-zone="ba2">

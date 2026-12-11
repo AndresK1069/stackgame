@@ -67,6 +67,7 @@
       validerButton.disabled = true;
       messageElement.textContent = "Bonne réponse ! Zone débloquée.";
       window.parent.postMessage({ type: "enigme_validee", zone: zoneId }, window.location.origin);
+      
     } else {
       messageElement.textContent = "Réponse incorrecte, réessaie avant la fin du temps.";
     }
