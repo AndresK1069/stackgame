@@ -2,15 +2,6 @@
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../utils/ui_bricks/header.php';
 require_once __DIR__ . '/../utils/ui_bricks/footer.php';
-require_once __DIR__ . '/../controller/pdo.php';
-
-
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['flush_user_table'])) {
-    flush_user_table();
-    header('Location: ' . $_SERVER['REQUEST_URI']);
-    exit;
-}
 
 $header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css');
 $header->render();
@@ -19,7 +10,7 @@ $header->render();
     <header>
         <a href="/logout">Se déconnecter</a>
     </header>
-    <form method="post" class="adminsys-bd-control-form">
+    <form action="/adminsys" method="post" class="adminsys-bd-control-form">
         <button type="submit" name="flush_user_table" value="1" class="btn btn-primary"
                 onclick="return confirm('Êtes-vous sûr ? Cette action supprimera définitivement tous les utilisateurs standards.');">
             Supprimer tous les utilisateurs standards

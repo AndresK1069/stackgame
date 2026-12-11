@@ -6,6 +6,7 @@ return [
         '/logout' => ['UserController', 'submitLogout'],
         '/subscribe' => ['UserController', 'showSubscribe'],
         '/profile' => ['UserController', 'showProfile'],
+        '/adminsys' => ['UserController', 'showAdminSys'],
         '/captcha' => ['UserController', 'createCaptcha'],
         '/escape-iut' => ['UserController', 'showEscapeGame'],
         '/enigme' => ['UserController', 'showEnigme'],
@@ -14,6 +15,7 @@ return [
     'POST' => [
         '/login' => ['UserController', 'submitLogin'],
         '/subscribe' => ['UserController', 'submitSubscribe'],
+        '/adminsys' => ['UserController', 'flushUserTable'],
     ],
 ];
 ?>

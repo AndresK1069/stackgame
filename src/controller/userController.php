@@ -29,6 +29,18 @@ class UserController {
         include __DIR__ . "/../view/profile.php";
     }
 
+    public function showAdminSys(): void {
+        $this->requireAdminSys();
+        include __DIR__ . "/../view/adminsys.php";
+    }
+
+    public function flushUserTable(): void {
+        $this->requireAdminSys();
+        flush_user_table();
+        header('Location: /adminsys');
+        exit;
+    }
+
     public function submitLogin() {
         $login = strtolower(trim($_POST['login'] ?? ''));
         $pwd = $_POST['password'] ?? '';
@@ -43,7 +55,8 @@ class UserController {
             $_SESSION['user_pwd'] = $user['password'];
 
             if ($user['login'] == "adminsys") {
-                include __DIR__ . "/../view/adminsys.php";
+                header('Location: /adminsys');
+                exit;
             }
             else if ($user['login'] == "adminweb") {
                 include __DIR__ . "/../view/stats.php";
@@ -183,6 +196,19 @@ class UserController {
 
     private function get_user_from_login_password(string $login, string $password) {
         return $this->user_model->get_user_from_login_password($login, $password);
+    }
+
+    private function requireAdminSys(): void {
+        if (!isset($_SESSION['user_id'])) {
+            header('Location: /login');
+            exit;
+        }
+
+        $user = $this->user_model->get_user_from_id((int) $_SESSION['user_id']);
+        if ($user === null || $user['type_user'] !== 'adminsys') {
+            header('Location: /login');
+            exit;
+        }
     }
 
     public function showEscapeGame(): void {
