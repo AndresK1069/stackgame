@@ -62,8 +62,6 @@
     zonesValidees.add(event.data.zone);
     majProgression();
 
-    setTimeout(fermerEnigme, 5000);
-
     if (zonesRequises.every((zone) => zonesValidees.has(zone))) {
       victoireElement.hidden = false;
       victoireElement.scrollIntoView({ behavior: "smooth", block: "nearest" });
