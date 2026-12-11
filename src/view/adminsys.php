@@ -17,7 +17,6 @@ $header->render();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['flush_user_table'])) {
     flush_user_table();
-    header('Location: ' . $_SERVER['REQUEST_URI']);
     exit;
 }
 
