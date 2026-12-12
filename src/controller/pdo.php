@@ -12,14 +12,3 @@ function create_pdo(): PDO {
     }
     return $pdo;
 }
-function flush_user_table(): void{
-    $pdo = create_pdo();
-
-    $stmt = $pdo->prepare('CALL clear_user_data()');
-    $stmt->execute();
-    $stmt->closeCursor();
-
-    $stmt = $pdo->prepare('CALL delete_standard_users()');
-    $stmt->execute();
-    $stmt->closeCursor();
-}

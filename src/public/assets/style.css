@@ -710,8 +710,15 @@ header a.brand {
     letter-spacing: -0.01em;
 }
 
+.escape-plan {
+    position: relative;
+}
+
 .plan-overlay {
-    
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
 }
 
 .brand-logo {
@@ -811,4 +818,76 @@ header a.brand {
         width: 130px;
         height: 130px;
     }
+}
+
+/* ==========================================================
+   Messages de résultat (inscription, connexion)
+   ========================================================== */
+.message {
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    text-align: center;
+    scroll-margin-bottom: 24px;
+}
+
+.message p {
+    margin: 0;
+}
+
+.message p + p {
+    margin-top: 6px;
+}
+
+.message-success {
+    background: var(--success-bg);
+    border-color: var(--brand);
+    color: #BFF0D4;
+}
+
+.message-error {
+    background: rgba(255, 107, 107, 0.12);
+    border-color: #FF6B6B;
+    color: var(--danger);
+}
+
+/* ==========================================================
+   AdminSys : suppression d'utilisateurs
+   ========================================================== */
+.adminsys-delete {
+    width: min(100% - (var(--gutter) * 2), var(--content));
+    margin: 24px auto;
+}
+
+.adminsys-delete summary {
+    display: inline-block;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    background: var(--surface-2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+}
+
+.adminsys-delete summary:hover {
+    background: var(--surface);
+}
+
+.adminsys-delete form {
+    margin: 16px 0 0;
+    padding: 20px;
+}
+
+.adminsys-delete input {
+    margin: 8px 0 16px;
+}
+
+.btn-danger {
+    background: #8B1E1E;
+    border-color: #FF6B6B;
+    color: #FFFFFF;
+}
+
+.btn-danger:hover {
+    background: #A52626;
 }

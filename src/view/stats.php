@@ -3,6 +3,9 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../utils/ui_bricks/header.php';
 require_once __DIR__ . '/../utils/ui_bricks/footer.php';
 
+$usersStats ??= [];
+$gamesStats ??= [];
+
 $header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css');
 $header->render();
 ?>
@@ -23,6 +26,16 @@ $header->render();
         </tr>
         </thead>
         <tbody>
+        <?php foreach ($usersStats as $row): ?>
+            <tr>
+                <td><?= htmlspecialchars($row['login']) ?></td>
+                <td><?= (int) $row['played'] ?></td>
+                <td><?= (int) $row['solved'] ?></td>
+            </tr>
+        <?php endforeach; ?>
+        <?php if (empty($usersStats)): ?>
+            <tr><td colspan="3">Aucun utilisateur pour le moment.</td></tr>
+        <?php endif; ?>
         </tbody>
     </table>
 
@@ -35,6 +48,16 @@ $header->render();
         </tr>
         </thead>
         <tbody>
+        <?php foreach ($gamesStats as $row): ?>
+            <tr>
+                <td><?= htmlspecialchars($row['game_name']) ?></td>
+                <td><?= (int) $row['launched'] ?></td>
+                <td><?= (int) $row['solved'] ?></td>
+            </tr>
+        <?php endforeach; ?>
+        <?php if (empty($gamesStats)): ?>
+            <tr><td colspan="3">Aucun jeu enregistré.</td></tr>
+        <?php endif; ?>
         </tbody>
     </table>
 </main>
