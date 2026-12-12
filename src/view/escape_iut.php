@@ -15,7 +15,7 @@ $header->render();
     <?php endif; ?>
 </header>
 
-<main class="escape-game">
+<main class="escape-game" data-finish-url="<?= BASE_URL ?>/escape-iut/finish">
     <h2>Sortir de l'IUT</h2>
     <p class="description">
         Tu viens d'entrer à l'IUT, mais les accès sont verrouillés. Clique sur les bâtiments du plan

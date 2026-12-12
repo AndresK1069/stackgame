@@ -6,6 +6,7 @@ require_once __DIR__.'/../utils/core_bricks/form/Form.php';
 require_once __DIR__.'/../utils/core_bricks/form/FormElement.php';
 
 $errors    ??= [];
+$success   ??= false;
 $login     ??= '';
 $name      ??= '';
 $firstname ??= '';
@@ -17,12 +18,10 @@ $header->render();
     <header>
     <a href="/">Accueil</a>
     </header>
-<?php foreach ($errors as $error): ?>
-    <p style="color: #ff6b6b;"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
-<?php endforeach; ?>
 
 <?php
-$form = new Form(action: "", method: Method::POST, className: "");
+// "#message" : après l'envoi, la page défile directement jusqu'au message de résultat
+$form = new Form(action: "/subscribe#message", method: Method::POST, className: "");
 
 $form->addElement(new FormElement(
     name: "login",
@@ -65,7 +64,7 @@ $form->addElement(new FormElement(
 $form->addElement(new FormElement(
     name: "captcha_image",
     type: ElementType::RAW,
-    value: '<img src="/captcha">'
+    value: '<img src="/captcha" width="180" height="50" alt="Code de sécurité à recopier">'
 ));
 
 $form->addElement(new FormElement(
@@ -84,6 +83,18 @@ $form->addElement(new FormElement(
 
 $form->render();
 ?>
+
+<?php if ($success): ?>
+    <div id="message" class="message message-success" role="status">
+        Votre inscription est enregistrée, veuillez vous connecter en <a href="/login">cliquant ici</a>.
+    </div>
+<?php elseif (!empty($errors)): ?>
+    <div id="message" class="message message-error" role="alert">
+    <?php foreach ($errors as $error): ?>
+        <p><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+    <?php endforeach; ?>
+    </div>
+<?php endif; ?>
 
 <?php
 $footer = new Footer(copyrightText: "StackGame", year: 2026, className: "site-footer");

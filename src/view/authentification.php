@@ -5,6 +5,8 @@ require_once __DIR__ . '/../utils/ui_bricks/footer.php';
 require_once __DIR__.'/../utils/core_bricks/form/Form.php';
 require_once __DIR__.'/../utils/core_bricks/form/FormElement.php';
 
+$error ??= '';
+
 $header = new Header(title: SITE_NAME, lang: Language::FRENCH->value, stylesheet: BASE_URL . '/assets/style.css');
 $header->render();
 ?>
@@ -37,8 +39,13 @@ $form->addElement(new FormElement(
 ));
 
 $form->render();
-
 ?>
+
+<?php if ($error !== ''): ?>
+    <div class="message message-error" role="alert">
+        <p><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
+    </div>
+<?php endif; ?>
 
 <?php
 $footer = new Footer(copyrightText: "StackGame", year: 2026, className: "site-footer");
