@@ -72,7 +72,7 @@
     area.alt = area.alt + " (résolue)";
   }
 
-  function ouvrirEnigme(url) {
+  function ouvrirEnigme(url, zone) {
     tentative = { zone, duree: DUREE_MAX, terminee: false };
     frame.src = url;
     if (!dialog.open) dialog.showModal();
