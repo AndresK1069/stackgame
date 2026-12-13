@@ -48,8 +48,7 @@ class UserModel {
     }
 
     
-    public function get_type_from_login(string $login): ?string
-    {
+    public function get_type_from_login(string $login) {
         $req = $this->pdo->prepare('select type_user from users where login = :login');
         $req->bindValue(':login', $login, PDO::PARAM_STR);
         $req->execute();
@@ -59,8 +58,7 @@ class UserModel {
     }
 
     
-    public function delete_standard_user(string $login): bool
-    {
+    public function delete_standard_user(string $login) {
         $req = $this->pdo->prepare("delete from users where login = :login and type_user = 'user'");
         $req->bindValue(':login', $login, PDO::PARAM_STR);
         $req->execute();
@@ -68,15 +66,13 @@ class UserModel {
     }
 
     
-    public function delete_standard_users(): int
-    {
+    public function delete_standard_users() {
         $req = $this->pdo->prepare("delete from users where type_user = 'user'");
         $req->execute();
         return $req->rowCount();
     }
 
-    public function login_exists(string $login): bool
-    {
+    public function login_exists(string $login) {
         $req = $this->pdo->prepare('select 1 from users where login = :login limit 1');
         $req->bindValue(':login', $login, PDO::PARAM_STR);
         $req->execute();

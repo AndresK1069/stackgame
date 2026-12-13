@@ -19,7 +19,7 @@ class UserController {
         include __DIR__ . "/../view/authentification.php";
     }
 
-    public function showStats(): void {
+    public function showStats() {
         $this->requireRole('adminweb');
 
         $usersStats = $this->game_model->get_users_stats();
@@ -41,17 +41,16 @@ class UserController {
         include __DIR__ . "/../view/profile.php";
     }
 
-    public function showAdminSys(): void {
+    public function showAdminSys() {
         $this->requireRole('adminsys');
 
-        // Message laissé par la dernière action (suppression), affiché une seule fois
         $flash = $_SESSION['flash'] ?? null;
         unset($_SESSION['flash']);
 
         include __DIR__ . "/../view/adminsys.php";
     }
 
-    public function deleteStandardUsers(): void {
+    public function deleteStandardUsers() {
         $this->requireRole('adminsys');
 
         $count = $this->user_model->delete_standard_users();
@@ -60,7 +59,7 @@ class UserController {
         exit;
     }
 
-    public function deleteUser(): void {
+    public function deleteUser() {
         $this->requireRole('adminsys');
 
         $login = strtolower(trim($_POST['login'] ?? ''));
@@ -71,9 +70,6 @@ class UserController {
         }
         elseif ($type === null) {
             $this->flash('error', "Aucun utilisateur n'existe avec le login « " . $login . " ».");
-        }
-        elseif ($type !== 'user') {
-            $this->flash('error', "Le compte « " . $login . " » est un compte administrateur : il ne peut pas être supprimé.");
         }
         elseif ($this->user_model->delete_standard_user($login)) {
             $this->flash('success', "L'utilisateur « " . $login . " » a été supprimé : il n'existe plus.");
@@ -86,7 +82,7 @@ class UserController {
         exit;
     }
 
-    private function flash(string $type, string $text): void {
+    private function flash(string $type, string $text) {
         $_SESSION['flash'] = ['type' => $type, 'text' => $text];
     }
 
@@ -105,10 +101,9 @@ class UserController {
         if (session_status() === PHP_SESSION_NONE) { session_start(); }
         session_regenerate_id(true);
 
-        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['user_id'] = (int) $user['id'];
         $_SESSION['user_pwd'] = $user['password'];
 
-        // Chaque rôle est envoyé vers sa page (le rôle vient de la colonne type_user)
         $destination = match ($user['type_user']) {
             'adminsys' => '/adminsys',
             'adminweb' => '/stats',
@@ -150,7 +145,6 @@ class UserController {
 
         $success = empty($errors);
         if ($success) {
-            // Compte créé : on vide le formulaire, la page affiche le lien vers la connexion
             $login = $name = $firstname = '';
         }
 
@@ -166,11 +160,9 @@ class UserController {
 
         $_SESSION['captcha'] = $code;
 
-        // Toute sortie parasite (espace, avertissement PHP...) corromprait l'image : on la supprime
         while (ob_get_level() > 0) { ob_end_clean(); }
         header('Cache-Control: no-store, no-cache, must-revalidate');
 
-        // Image PNG si l'extension GD est installée, sinon image SVG (aucune extension requise)
         if (function_exists('imagecreatetruecolor')) {
             $this->captcha_png($code);
         } else {
@@ -179,7 +171,7 @@ class UserController {
         exit;
     }
 
-    private function captcha_png(string $code): void {
+    private function captcha_png(string $code) {
         $width = 180;
         $height = 50;
         $image = imagecreatetruecolor($width, $height);
@@ -204,7 +196,7 @@ class UserController {
         imagepng($image);
     }
 
-    private function captcha_svg(string $code): void {
+    private function captcha_svg(string $code) {
         $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="50" viewBox="0 0 180 50">';
         $svg .= '<rect width="180" height="50" fill="#f4f4f4"/>';
 
@@ -275,64 +267,49 @@ class UserController {
         return $this->user_model->get_user_from_login_password($login, $password);
     }
 
-    private function requireRole(string $role): void {
+    private function requireRole(string $role) {
         if (!isset($_SESSION['user_id'])) {
             header('Location: /login');
             exit;
         }
 
-        $user = $this->user_model->get_user_from_id((int) $_SESSION['user_id']);
+        $user = $this->user_model->get_user_from_id($_SESSION['user_id']);
         if ($user === null || $user['type_user'] !== $role) {
             header('Location: /login');
             exit;
         }
     }
 
-    public function showEscapeGame(): void {
+    public function showEscapeGame() {
         if (!isset($_SESSION['user_id'])) {
             header('Location: /login');
             exit;
         }
 
-        // Chaque ouverture de la page est une nouvelle partie. Seuls les joueurs standards sont comptés.
         unset($_SESSION['escape_play']);
-        $user = $this->user_model->get_user_from_id((int) $_SESSION['user_id']);
+        $user = $this->user_model->get_user_from_id($_SESSION['user_id']);
         $game = $this->game_model->get_game_by_name(self::ESCAPE_GAME_NAME);
 
         if ($user !== null && $user['type_user'] === 'user' && $game !== null) {
-            $this->game_model->add_launch((int) $game['game_id'], $user['login']);
             $_SESSION['escape_play'] = ['game_id' => (int) $game['game_id'], 'score' => (int) $game['scoremax']];
         }
 
         include __DIR__ . "/../view/escape_iut.php";
     }
 
-    /** Appelée par le navigateur quand les 8 énigmes sont résolues : enregistre le score. */
-    public function finishEscapeGame(): void {
+    public function finishEscapeGame() {
         header('Content-Type: application/json');
 
-        $play = $_SESSION['escape_play'] ?? null;
-        $user = isset($_SESSION['user_id']) ? $this->user_model->get_user_from_id((int) $_SESSION['user_id']) : null;
+        $game = $_SESSION['escape_play'];
+        $user = isset($_SESSION['user_id']) ? $this->user_model->get_user_from_id($_SESSION['user_id']) : null;
 
-        if ($play === null || $user === null || $user['type_user'] !== 'user') {
-            http_response_code(403);
-            echo json_encode(['ok' => false]);
-            return;
-        }
-
-        // Une partie ne s'enregistre qu'une seule fois
         unset($_SESSION['escape_play']);
-        $this->game_model->add_score($play['game_id'], $user['login'], $play['score']);
+        $this->game_model->add_score($game['game_id'], $user['login'], $game['score']);
 
-        echo json_encode(['ok' => true, 'score' => $play['score']]);
+        $score = json_encode(['ok' => true, 'score' => $game['score']]);
     }
 
-    public function showEnigme(): void {
-        if (!isset($_SESSION['user_id'])) {
-            header('Location: /login');
-            exit;
-        }
-
+    public function showEnigme() {
         $allowedZones = ['ba1', 'ba2', 'ba3', 'ba4', 'ba5', 'ba6', 'ba7', 'ba8'];
         $zone = in_array($_GET['zone'] ?? '', $allowedZones, true) ? $_GET['zone'] : 'ba1';
 

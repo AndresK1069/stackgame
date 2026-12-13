@@ -12,6 +12,7 @@ $header->render();
     <header>
         <a href="/logout">Se déconnecter</a>
     </header>
+
     <details class="adminsys-delete"<?= $flash !== null ? ' open' : '' ?>>
         <summary>Supprimer utilisateur</summary>
 

@@ -6,8 +6,7 @@ class GameModel {
         $this->pdo = $pdo;
     }
 
-    public function get_game_by_name(string $name): ?array
-    {
+    public function get_game_by_name(string $name) {
         $req = $this->pdo->prepare('select game_id, game_name, scoremax from games where game_name = :name');
         $req->bindValue(':name', $name, PDO::PARAM_STR);
         $req->execute();
@@ -16,17 +15,7 @@ class GameModel {
     }
 
     
-    public function add_launch(int $gameId, string $login): void
-    {
-        $req = $this->pdo->prepare('insert into game_launches (game_id, login) values (:game_id, :login)');
-        $req->bindValue(':game_id', $gameId, PDO::PARAM_INT);
-        $req->bindValue(':login', $login, PDO::PARAM_STR);
-        $req->execute();
-    }
-
-    
-    public function add_score(int $gameId, string $login, int $score): void
-    {
+    public function add_score(int $gameId, string $login, int $score) {
         $req = $this->pdo->prepare('insert into player_scores (game_id, login, score) values (:game_id, :login, :score)');
         $req->bindValue(':game_id', $gameId, PDO::PARAM_INT);
         $req->bindValue(':login', $login, PDO::PARAM_STR);
@@ -35,8 +24,7 @@ class GameModel {
     }
 
     
-    public function get_users_stats(): array
-    {
+    public function get_users_stats() {
         $req = $this->pdo->query(
             "select u.login,
                 (select count(*) from games g
@@ -52,8 +40,7 @@ class GameModel {
     }
 
     
-    public function get_games_stats(): array
-    {
+    public function get_games_stats() {
         $req = $this->pdo->query(
             "select g.game_name,
                 (select count(*) from game_launches l where l.game_id = g.game_id) as launched,
