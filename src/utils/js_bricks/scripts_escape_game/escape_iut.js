@@ -113,38 +113,41 @@
   });
 
   window.addEventListener("message", (event) => {
-    if (!event.data || event.data.type !== "enigme_validee") return;
-    if (!zonesRequises.includes(event.data.zone)) return;
+    const data = event.data;
+    if (event.source !== frame.contentWindow || event.origin !== window.location.origin) return;
+    if (!data || !["enigme_tick", "enigme_expiree", "enigme_validee"].includes(data.type)) return;
+    if (!tentative || data.zone !== tentative.zone || !zonesRequises.includes(data.zone)) return;
 
-    const duree = Math.min(DUREE_MAX, Math.max(0, Number(event.data.duree)));
+    const dureeRestante = Number(data.duree);
+    if (!Number.isFinite(dureeRestante)) return;
+    const duree = Math.min(DUREE_MAX, Math.max(0, dureeRestante));
 
-    if (event.data.type === "enigme_tick") {
+    if (data.type === "enigme_tick") {
+      if (zonesValidees.has(data.zone)) return;
       tentative.duree = duree;
       tentative.terminee = false;
       return;
     }
     if (tentative.terminee) return;
-    if (event.data.type === "enigme_expiree") {
+    if (data.type === "enigme_expiree") {
       terminerTentative(duree);
       return;
     }
 
-    if (event.data.type !== "enigme_validee") {
-      terminerTentative(duree);
-      zonesValidees.add(event.data.zone);
-      verrouillerZone(event.data.zone);
-      dessinerZonesResolues();
-      majProgression();
+    terminerTentative(duree);
+    zonesValidees.add(data.zone);
+    verrouillerZone(data.zone);
+    dessinerZonesResolues();
+    majProgression();
 
-      if (zonesRequises.every((zone) => zonesValidees.has(zone))) {
-        victoireElement.hidden = false;
-        fetch(finishUrl, {
-          method: "POST",
-          credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ temps_total: tempsTotal }),
-        }).catch(() => {});
-      }
+    if (zonesRequises.every((zone) => zonesValidees.has(zone))) {
+      victoireElement.hidden = false;
+      fetch(finishUrl, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ temps_total: tempsTotal }),
+      }).catch(() => {});
     }
   });
 })();
