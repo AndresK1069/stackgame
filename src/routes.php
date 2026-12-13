@@ -8,8 +8,8 @@ return [
         '/profile' => ['UserController', 'showProfile'],
         '/adminsys' => ['UserController', 'showAdminSys'],
         '/captcha' => ['UserController', 'createCaptcha'],
-        '/escape-iut' => ['UserController', 'showEscapeGame'],
-        '/enigme' => ['UserController', 'showEnigme'],
+        '/escape-iut' => ['GameController', 'showEscapeGame'],
+        '/enigme' => ['GameController', 'showEnigme'],
         '/js/{file}' => ['AssetController', 'serveScript'],
     ],
     'POST' => [
