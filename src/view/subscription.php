@@ -15,14 +15,15 @@ $header->render();
 ?>
 
     <header>
-    <a href="/">Accueil</a>
+        <a href="/">Accueil</a>
     </header>
+
 <?php foreach ($errors as $error): ?>
     <p style="color: #ff6b6b;"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?></p>
 <?php endforeach; ?>
 
 <?php
-$form = new Form(action: "", method: Method::POST, className: "");
+$form = new Form(action: "/subscribe", method: Method::POST, className: "");
 
 $form->addElement(new FormElement(
     name: "login",

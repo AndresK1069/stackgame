@@ -2,6 +2,9 @@
   const areas = Array.from(document.querySelectorAll('map[name="plan-iut"] area'));
   const zonesRequises = areas.map((area) => area.dataset.zone);
   const zonesValidees = new Set();
+  const DUREE_MAX = 30;
+  let tempsTotal = 0;
+  let tentative = null;
 
   const img = document.querySelector('img[usemap="#plan-iut"]');
   const dialog = document.getElementById("enigme-dialog");
@@ -9,6 +12,8 @@
   const closeButton = document.getElementById("enigme-close");
   const progElement = document.getElementById("progression");
   const victoireElement = document.getElementById("victoire");
+  const overlay = document.getElementById("plan-overlay");
+  const finishUrl = document.querySelector("main.escape-game").dataset.finishUrl;
 
   function majProgression() {
     progElement.textContent = zonesValidees.size + '/' + zonesRequises.length;
@@ -23,13 +28,52 @@
     areas.forEach((area, i) => {
       area.coords = coordsInitiales[i].map((coords) => Math.round(coords * ratio)).join(",");
     });
+    dessinerZonesResolues();
   }
 
-  img.addEventListener("load", ajusterAreas);
-  window.addEventListener("resize", ajusterAreas);
-  ajusterAreas();
+  function dessinerZonesResolues() {
+    if (!img.naturalWidth) return;
+    const ratio = img.clientWidth / img.naturalWidth;
+    overlay.width = img.clientWidth;
+    overlay.height = img.clientHeight;
+
+    const ctx = overlay.getContext("2d");
+    ctx.clearRect(0, 0, overlay.width, overlay.height);
+
+    areas.forEach((area, i) => {
+      if (!zonesValidees.has(area.dataset.zone)) return;
+
+      const c = coordsInitiales[i].map((valeur) => valeur * ratio);
+      let centreX;
+      let centreY;
+
+      ctx.beginPath();
+      if (area.shape === "circle") {
+        ctx.arc(c[0], c[1], c[2], 0, Math.PI * 2);
+        centreX = c[0];
+        centreY = c[1];
+      } else {
+        ctx.rect(c[0], c[1], c[2] - c[0], c[3] - c[1]);
+        centreX = (c[0] + c[2]) / 2;
+        centreY = (c[1] + c[3]) / 2;
+      }
+      ctx.fillStyle = "rgba(130, 255, 130, 0.6)";
+      ctx.fill();
+      ctx.strokeStyle = "#065e28";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+  }
+
+  function verrouillerZone(zone) {
+    const area = areas.find((a) => a.dataset.zone === zone);
+    if (!area) return;
+    area.removeAttribute("href");
+    area.alt = area.alt + " (résolue)";
+  }
 
   function ouvrirEnigme(url) {
+    tentative = { zone, duree: DUREE_MAX, terminee: false };
     frame.src = url;
     if (!dialog.open) dialog.showModal();
   }
@@ -38,7 +82,19 @@
     if (dialog.open) dialog.close();
   }
 
+  function terminerTentative(duree) {
+    tempsTotal += DUREE_MAX - duree;
+    tentative.terminee = true;
+  }
+
+  img.addEventListener("load", ajusterAreas);
+  window.addEventListener("resize", ajusterAreas);
+  ajusterAreas();
+
   dialog.addEventListener("close", () => {
+    if (tentative && !tentative.terminee) {
+      terminerTentative(tentative.duree);
+    }
     frame.src = "about:blank";
   });
 
@@ -51,7 +107,8 @@
   areas.forEach((area) => {
     area.addEventListener("click", (event) => {
       event.preventDefault();
-      ouvrirEnigme(area.href);
+      if (zonesValidees.has(area.dataset.zone)) return;
+      ouvrirEnigme(area.href, area.dataset.zone);
     });
   });
 
@@ -59,12 +116,35 @@
     if (!event.data || event.data.type !== "enigme_validee") return;
     if (!zonesRequises.includes(event.data.zone)) return;
 
-    zonesValidees.add(event.data.zone);
-    majProgression();
+    const duree = Math.min(DUREE_MAX, Math.max(0, Number(event.data.duree)));
 
-    if (zonesRequises.every((zone) => zonesValidees.has(zone))) {
-      victoireElement.hidden = false;
-      victoireElement.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (event.data.type === "enigme_tick") {
+      tentative.duree = duree;
+      tentative.terminee = false;
+      return;
+    }
+    if (tentative.terminee) return;
+    if (event.data.type === "enigme_expiree") {
+      terminerTentative(duree);
+      return;
+    }
+
+    if (event.data.type !== "enigme_validee") {
+      terminerTentative(duree);
+      zonesValidees.add(event.data.zone);
+      verrouillerZone(event.data.zone);
+      dessinerZonesResolues();
+      majProgression();
+
+      if (zonesRequises.every((zone) => zonesValidees.has(zone))) {
+        victoireElement.hidden = false;
+        fetch(finishUrl, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ temps_total: tempsTotal }),
+        }).catch(() => {});
+      }
     }
   });
 })();

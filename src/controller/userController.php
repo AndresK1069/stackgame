@@ -29,14 +29,39 @@ class UserController {
         include __DIR__ . "/../view/profile.php";
     }
 
-    public function showAdminSys(): void {
-        $this->requireAdminSys();
+    public function showAdminSys() {
+        $this->requireRole('adminsys');
+        $flash = $_SESSION['flash'] ?? null;
+        unset($_SESSION['flash']);
         include __DIR__ . "/../view/adminsys.php";
     }
 
-    public function flushUserTable(): void {
-        $this->requireAdminSys();
-        flush_user_table();
+    public function deleteStandardUsers() {
+        $this->requireRole('adminsys');
+
+        $count = $this->user_model->delete_standard_users();
+        $this->flash('success', $count . ' utilisateur(s) standard(s) supprimé(s).');
+        header('Location: /adminsys');
+        exit;
+    }
+
+    public function deleteUser() {
+        $this->requireRole('adminsys');
+
+        $login = strtolower(trim($_POST['login'] ?? ''));
+        $type = $this->user_model->get_type_from_login($login);
+
+        if ($login === '') {
+            $this->flash('error', "Veuillez saisir le login de l'utilisateur à supprimer.");
+        }
+        elseif ($type === null) {
+            $this->flash('error', "Aucun utilisateur n'existe avec le login « " . $login . " ».");
+        }
+        else {
+            $this->user_model->delete_standard_user($login);
+            $this->flash('success', "L'utilisateur « " . $login . " » a été supprimé : il n'existe plus.");
+        }
+
         header('Location: /adminsys');
         exit;
     }
@@ -54,15 +79,16 @@ class UserController {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['user_pwd'] = $user['password'];
 
-            if ($user['login'] == "adminsys") {
-                header('Location: /adminsys');
-                exit;
-            }
-            else if ($user['login'] == "adminweb") {
-                include __DIR__ . "/../view/stats.php";
-            }
-            else {
-                include __DIR__ . "/../view/profile.php";
+            switch ($user['type_user']) {
+                case 'adminsys':
+                    header('Location: /adminsys');
+                    exit;
+                case 'adminweb':
+                    include __DIR__ . "/../view/stats.php";
+                    exit;
+                default:
+                    include __DIR__ . "/../view/profile.php";
+                    exit;
             }
         }
         else {
@@ -182,6 +208,10 @@ class UserController {
         return $errors;
     }
 
+    private function flash(string $type, string $text) {
+        $_SESSION['flash'] = ['type' => $type, 'text' => $text];
+    }
+
     private function auto_login(string $login, string$pwd) {
         $user = $this->get_user_from_login_password($login, $pwd);
 
@@ -198,14 +228,14 @@ class UserController {
         return $this->user_model->get_user_from_login_password($login, $password);
     }
 
-    private function requireAdminSys(): void {
+    private function requireRole($role) {
         if (!isset($_SESSION['user_id'])) {
             header('Location: /login');
             exit;
         }
 
-        $user = $this->user_model->get_user_from_id((int) $_SESSION['user_id']);
-        if ($user === null || $user['type_user'] !== 'adminsys') {
+        $user = $this->user_model->get_user_from_id($_SESSION['user_id']);
+        if ($user === null || $user['type_user'] !== $role) {
             header('Location: /login');
             exit;
         }

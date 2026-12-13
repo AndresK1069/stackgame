@@ -23,6 +23,7 @@ require_once __DIR__ . '/../controller/userController.php';
 require_once __DIR__ . '/../controller/assetController.php';
 
 require_once __DIR__ . '/../model/UserModel.php';
+require_once __DIR__ . '/../model/GameModel.php';
 
 session_start();
 
