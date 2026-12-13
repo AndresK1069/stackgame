@@ -23,13 +23,19 @@ $header->render();
         </tr>
         </thead>
         <tbody>
-            <?php for ($i = 0; $i < count($escape_leaderboard); $i++): ?>
+            <?php if ($escape_leaderboard === NULL || $escape_leaderboard === []): ?>
                 <tr>
-                    <td><?= htmlspecialchars($i + 1) ?></td>
-                    <td><?= htmlspecialchars($escape_leaderboard[$i]['user']) ?></td>
-                    <td><?= htmlspecialchars($escape_leaderboard[$i]['score']) ?></td>
+                    <td colspan="3">Aucun score enregistré.</td>
                 </tr>
-            <?php endfor; ?>
+            <?php else: ?>
+                <?php for ($i = 0; $i < count($escape_leaderboard); $i++): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($i + 1) ?></td>
+                        <td><?= htmlspecialchars($escape_leaderboard[$i]['user']) ?></td>
+                        <td><?= htmlspecialchars($escape_leaderboard[$i]['score']) ?></td>
+                    </tr>
+                <?php endfor; ?>
+            <?php endif; ?>
         </tbody>
     </table>
 
