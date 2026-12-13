@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS games (
     game_id INT AUTO_INCREMENT PRIMARY KEY,
     game_name VARCHAR(100) NOT NULL UNIQUE,
     scoremax INT NOT NULL);
-
+/*
 CREATE TABLE IF NOT EXISTS game_launches (
     launch_id INT AUTO_INCREMENT PRIMARY KEY,
     game_id INT NOT NULL,
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS game_launches (
     REFERENCES games(game_id)
     ON UPDATE CASCADE
     ON DELETE CASCADE);
-
+*/
 CREATE TABLE IF NOT EXISTS player_scores (
     score_id INT AUTO_INCREMENT PRIMARY KEY,
     game_id INT NOT NULL,
