@@ -11,8 +11,14 @@ class GameController {
         $this->game_model = new GameModel($pdo);
     }
 
-    public function showStats(): void {
+    public function showStats() {
         $this->requireRole('adminweb');
+
+        $game = $this->game_model->get_game_by_name(self::ESCAPE_GAME_NAME);
+        // if ($game['scoremax'] != 0) {
+        //     $score_max = $game['scoremax'];
+        // }
+        $escape_leaderboard = $this->build_leaderboard("desc");
 
         include __DIR__ . "/../view/stats.php";
     }
@@ -57,6 +63,12 @@ class GameController {
             header('Location: /login');
             exit;
         }
+    }
+
+    private function build_leaderboard(string $order) {
+        $game = $this->game_model->get_game_by_name(self::ESCAPE_GAME_NAME);
+        $leaderboard = $this->game_model->get_escape_leaderboard($game['game_id'], $order);
+        return $leaderboard;
     }
 }
 ?>

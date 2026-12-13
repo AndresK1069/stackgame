@@ -15,6 +15,27 @@ $header->render();
 </header>
 
 <main>
+    <h1>LeaderBoard <?= htmlspecialchars($game['name']) ?></h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Classement</th>
+            <th>Utilisateur</th>
+            <th>nombre de jeux résolus</th>
+        </tr>
+        </thead>
+        <tbody>
+            <?php for ($i = 0; $i < count($escape_leaderboard); $i++): ?>
+                <tr>
+                    <td><?= htmlspecialchars($i + 1) ?></td>
+                    <td><?= htmlspecialchars($escape_leaderboard[$i]['user']) ?></td>
+                    <td><?= htmlspecialchars($escape_leaderboard[$i]['score']) ?></td>
+                </tr>
+            <?php endfor; ?>
+        </tbody>
+    </table>
+
     <h1>Statistiques d'utilisation</h1>
 
     <table>

@@ -30,6 +30,15 @@ class GameModel {
         }
     }
 
+    public function get_escape_leaderboard(string $game_id, string $order) {
+        $req = $this->pdo->prepare("select login as user, score from player_scores where game_id = :game_id order by score :order");
+        $req->bindValue(':game_id', $game_id, PDO::PARAM_STR);
+        $req->bindValue(':order', $order, PDO::PARAM_STR);
+        $req->execute();
+
+        return $req->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     
     // public function get_users_stats() {
     //     $req = $this->pdo->query(
