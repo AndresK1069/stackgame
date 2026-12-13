@@ -226,10 +226,8 @@ class UserController {
         $userCaptcha = strtoupper(trim($_POST['captcha'] ?? ''));
         $captcha = $_SESSION['captcha'] ?? '';
 
-        // Un code ne sert qu'une fois
         unset($_SESSION['captcha']);
 
-        // Sans code généré, la saisie vide ne doit pas être acceptée
         return $captcha !== '' && hash_equals($captcha, $userCaptcha);
     }
 
